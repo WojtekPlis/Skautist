@@ -56,6 +56,7 @@
     </table>
 
     <div class="mt-3">
+        <a href="/search" class="btn btn-info text-white">🔍 Wyszukaj</a>
         <a href="/routes" class="btn btn-primary">Trasy</a>
         <a href="/decks" class="btn btn-info text-white">Talie</a>
         <a href="/sessions/new" class="btn btn-success">+ Nowa sesja</a>
@@ -63,6 +64,12 @@
         <a href="/photos/upload" class="btn btn-success">+ Dodaj zdjęcie</a>
         <a href="/logout" class="btn btn-danger">Wyloguj</a>
     </div>
+    <?php if(session()->get('role') === 'admin'): ?>
+    <div class="alert alert-info">
+        👑 Panel Admina: <a href="/admin/users">Zarządzaj użytkownikami</a> | 
+        <a href="/admin/stats">Statystyki systemu</a>
+    </div>
+<?php endif; ?>
 </body>
 
 </html>
